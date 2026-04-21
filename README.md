@@ -83,3 +83,49 @@ To keep the system reliable:
 ```bash
 cd agent
 python main.py
+````
+
+## Project Structure
+```bash
+/tree/
+  reflection-tree.json
+  tree-diagram.md
+
+/agent/
+  main.py
+
+/transcripts/
+  persona1.md
+  persona2.md
+```
+
+### Example Paths
+
+I added 2 sample runs:
+```bash
+persona1.md → more external / entitlement / self-focused
+
+persona2.md → more internal / contribution / impact-focused
+```
+This shows how different answers lead to different reflections.
+
+-----
+#### 🧾 My Approach
+
+I first understood the 3 axes and then designed questions around them.
+
+I tried to:
+
+- keep questions simple
+- avoid judgment
+- make it feel like a real reflection, not a quiz
+
+-----
+#### 🚀 What I would improve
+
+If I had more time:
+
+- Better question depth
+- more branches
+- UI instead of CLI
+- smarter summary based on answers
