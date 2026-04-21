@@ -1,0 +1,165 @@
+{
+  "START": {
+    "type": "start",
+    "text": "Good evening. Let's reflect on your day.",
+    "next": "A1_Q1"
+  },
+
+  "A1_Q1": {
+    "type": "question",
+    "text": "How would you describe your day?",
+    "options": ["Productive", "Mixed", "Tough", "Frustrating"],
+    "next": "A1_D1"
+  },
+
+  "A1_D1": {
+    "type": "decision",
+    "rules": {
+      "Productive": "A1_Q2_HIGH",
+      "Mixed": "A1_Q2_HIGH",
+      "Tough": "A1_Q2_LOW",
+      "Frustrating": "A1_Q2_LOW"
+    }
+  },
+
+  "A1_Q2_HIGH": {
+    "type": "question",
+    "text": "What made things go well today?",
+    "options": ["My effort", "Team support", "Luck", "Adaptation"],
+    "signal": "axis1:internal",
+    "next": "A1_R_INT"
+  },
+
+  "A1_Q2_LOW": {
+    "type": "question",
+    "text": "What was your reaction when things went wrong?",
+    "options": [
+      "Control what I can",
+      "Wait for help",
+      "Feel stuck",
+      "Push through"
+    ],
+    "signal": "axis1:external",
+    "next": "A1_R_EXT"
+  },
+
+  "A1_R_INT": {
+    "type": "reflection",
+    "text": "You showed ownership today. That’s a strong internal locus of control.",
+    "next": "BRIDGE_1_2"
+  },
+
+  "A1_R_EXT": {
+    "type": "reflection",
+    "text": "It’s easy to focus on external factors. But even today, you had choices.",
+    "next": "BRIDGE_1_2"
+  },
+
+  "BRIDGE_1_2": {
+    "type": "bridge",
+    "text": "Now let’s reflect on what you gave today.",
+    "next": "A2_Q1"
+  },
+
+  "A2_Q1": {
+    "type": "question",
+    "text": "Which best describes your behavior today?",
+    "options": [
+      "Helped someone",
+      "Did extra work",
+      "Expected recognition",
+      "Felt others should improve"
+    ],
+    "next": "A2_D1"
+  },
+
+  "A2_D1": {
+    "type": "decision",
+    "rules": {
+      "Helped someone": "A2_Q2_CONTRIB",
+      "Did extra work": "A2_Q2_CONTRIB",
+      "Expected recognition": "A2_Q2_ENT",
+      "Felt others should improve": "A2_Q2_ENT"
+    }
+  },
+
+  "A2_Q2_CONTRIB": {
+    "type": "question",
+    "text": "Why did you contribute?",
+    "options": ["Team success", "Learning", "Responsibility"],
+    "signal": "axis2:contribution",
+    "next": "A2_R_CONTRIB"
+  },
+
+  "A2_Q2_ENT": {
+    "type": "question",
+    "text": "What felt missing today?",
+    "options": ["Recognition", "Support", "Fairness"],
+    "signal": "axis2:entitlement",
+    "next": "A2_R_ENT"
+  },
+
+  "A2_R_CONTRIB": {
+    "type": "reflection",
+    "text": "You focused on contributing. That builds trust and growth.",
+    "next": "BRIDGE_2_3"
+  },
+
+  "A2_R_ENT": {
+    "type": "reflection",
+    "text": "Expectations are natural, but growth comes from contribution.",
+    "next": "BRIDGE_2_3"
+  },
+
+  "BRIDGE_2_3": {
+    "type": "bridge",
+    "text": "Now let’s look beyond yourself.",
+    "next": "A3_Q1"
+  },
+
+  "A3_Q1": {
+    "type": "question",
+    "text": "Who did your work impact most?",
+    "options": ["Just me", "My team", "A colleague", "Customer"],
+    "next": "A3_D1"
+  },
+
+  "A3_D1": {
+    "type": "decision",
+    "rules": {
+      "Just me": "A3_SELF",
+      "My team": "A3_TEAM",
+      "A colleague": "A3_TEAM",
+      "Customer": "A3_WIDE"
+    }
+  },
+
+  "A3_SELF": {
+    "type": "reflection",
+    "text": "You focused on yourself today. Expanding your view can bring more meaning.",
+    "next": "SUMMARY"
+  },
+
+  "A3_TEAM": {
+    "type": "reflection",
+    "text": "You considered others. That’s healthy collaboration.",
+    "next": "SUMMARY"
+  },
+
+  "A3_WIDE": {
+    "type": "reflection",
+    "text": "You thought beyond yourself. That’s where true impact lies.",
+    "next": "SUMMARY"
+  },
+
+  "SUMMARY": {
+    "type": "summary",
+    "text": "You reflected on control, contribution, and impact today.",
+    "next": "END"
+  },
+
+  "END": {
+    "type": "end",
+    "text": "See you tomorrow."
+  }
+}
